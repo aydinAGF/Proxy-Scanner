@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://github.com/aydinAGF/Proxy-Scanner/blob/main/Screenshot.jpg?raw=true" alt="App UI" width="405" />
+  <img src="https://github.com/aydinAGF/Proxy-Scanner/blob/main/Screenshot.jpg?raw=true" alt="App UI" width="200" />
 </div>
 
 # Proxy Scanner
