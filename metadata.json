@@ -1,6 +1,6 @@
 {
-  "name": "MTProxy Finder",
-  "description": "An Android app to find and test MTProto proxies for Telegram.",
+  "name": "Proxy Scanner",
+  "description": "Discover, parse, test, and launch MTProto, SOCKS5, and HTTP proxies for Telegram.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

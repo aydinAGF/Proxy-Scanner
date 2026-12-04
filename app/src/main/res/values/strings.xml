@@ -1,3 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MTProxy Finder</string>
+    <string name="app_name">Proxy Scanner</string>
+    <string name="brand_title">MTProxy Scout</string>
+    <string name="sources_screen_title">Proxy Sources</string>
+
+    <!-- Active Sources -->
+    <string name="default_source_name">SoliSpirit Default</string>
+    <string name="clipboard_source_name">Clipboard</string>
+    <string name="local_txt_file_name">Local TXT File</string>
+
+    <!-- Actions & Content Descriptions -->
+    <string name="action_check_all">Check All</string>
+    <string name="action_stop_checks">Stop Checks</string>
+    <string name="action_scan_clipboard">Scan from Clipboard</string>
+    <string name="action_manage_sources">Manage Sources</string>
+    <string name="action_import_txt">Import TXT File</string>
+    <string name="action_add_source">Add Source</string>
+    <string name="action_back">Navigate back</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_copy_url">Copy proxy URL</string>
+    <string name="action_open_telegram">Open in Telegram</string>
+    <string name="action_delete_source">Delete source</string>
+    <string name="action_use_source">Use</string>
+    <string name="badge_active">Active</string>
+    <string name="badge_default">Default</string>
+
+    <!-- Summary Cards -->
+    <string name="summary_found_proxies">Found Proxies</string>
+    <string name="summary_tested_latency">Tested &amp; Latency</string>
+    <string name="summary_avg_latency_format">%1$dms avg</string>
+    <string name="summary_avg_latency_placeholder">-- ms avg</string>
+    <string name="summary_valid_count_format">%1$d valid</string>
+
+    <!-- Proxy Status & Row Details -->
+    <string name="status_checking">Checking proxy connectivity</string>
+    <string name="status_valid">Proxy is reachable</string>
+    <string name="status_invalid">Proxy is unreachable</string>
+    <string name="status_timeout">Proxy timed out</string>
+    <string name="status_untested">Proxy untested</string>
+    <string name="proxy_secret_prefix">MTPROTO | Secret: %1$s</string>
+    <string name="proxy_secret_none">MTPROTO | Secret: None</string>
+    <string name="proxy_auth_yes">%1$s | Auth: Yes</string>
+    <string name="proxy_auth_no">%1$s | Auth: No</string>
+    <string name="proxy_latency_ms">%1$dms</string>
+    <string name="proxy_list_header">Discovered Endpoints</string>
+    <string name="proxy_tap_hint">Tap a row to ping</string>
+
+    <!-- Empty & Error States -->
+    <string name="empty_proxies_message">No proxies found or failed to fetch.</string>
+    <string name="empty_proxies_hint">Try retrying the active source, pasting a proxy list from your clipboard, or switching sources.</string>
+    <string name="loading_proxies_message">Scanning proxy feed…</string>
+    <string name="empty_sources_message">No saved sources yet.</string>
+    <string name="empty_clipboard_toast">Clipboard is empty</string>
+    <string name="copied_to_clipboard_toast">Copied to clipboard</string>
+    <string name="telegram_not_installed_toast">Telegram not installed</string>
+    <string name="source_imported_toast">Imported local proxy list</string>
+    <string name="source_added_toast">Proxy source saved</string>
+
+    <!-- Add Source Dialog -->
+    <string name="dialog_add_source_title">Add Proxy Source</string>
+    <string name="dialog_source_name_label">Name</string>
+    <string name="dialog_source_name_placeholder">e.g. Community MTProto Feed</string>
+    <string name="dialog_source_url_label">URL</string>
+    <string name="dialog_source_url_placeholder">https://example.com/proxies.txt</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_error_name_required">Enter a name for this source</string>
+    <string name="dialog_error_url_invalid">Enter a valid http:// or https:// URL</string>
 </resources>

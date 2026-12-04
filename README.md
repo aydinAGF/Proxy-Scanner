@@ -1,14 +1,33 @@
-📡 Proxy Scanner & Manager
-Proxy Scanner is a lightweight, powerful Android utility designed to help you discover, manage, and test network proxies in real-time. Whether you are looking for secure ways to bypass restrictions, testing network latency, or just trying to find the fastest connection for Telegram, this app provides a streamlined all-in-one toolkit.
-✨ Key Features
-Multi-Protocol Support: Seamlessly parses and handles MTProto, SOCKS5, and standard HTTP proxies.
-Flexible Import Sources:
-Fetch proxies directly from Telegram channel links or web URLs.
-Paste bulk proxy lists instantly from your clipboard.
-Import proxies from local .txt files.
-Smart Parsing Engine: Automatically extracts proxy servers, ports, and authentication credentials (usernames/passwords/secrets) from raw text, tg:// deep links, and standard URL formats.
-Real-Time Latency Testing: Includes a built-in ping checker that actively tests the connection to each proxy, verifying if it is alive and displaying the exact response time in milliseconds.
-One-Tap Telegram Integration: Instantly apply MTProto and SOCKS5 proxies to your Telegram app with a single click, or copy the configuration to your clipboard for use in other applications.
-Modern UI: Built natively with Jetpack Compose, featuring a clean, responsive, and dark-themed interface perfect for power users.
-🚀 How it Works
-Simply add a source URL or paste a list of proxies into the app. The engine will instantly parse all available configurations and begin testing their connectivity. Once the checks are complete, you can tap the "Send" icon to immediately open the working proxy in Telegram!
+# Proxy Scanner
+
+A lightweight Android app (Kotlin + Jetpack Compose) to discover, test latency, and launch **MTProto**, **SOCKS5**, and **HTTP** proxies for Telegram.
+
+## Download
+
+Get the latest signed APK from [GitHub Releases](https://github.com/aydinAGF/Proxy-Scanner/releases).
+
+## What It Does
+
+- **Built-in Source:** Pre-loaded with **SoliSpirit Default** (`https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt`) so working proxies appear immediately on launch.
+- **Flexible Sources:** Add custom HTTP/HTTPS proxy list URLs, import local `.txt` files, or scan directly from your clipboard.
+- **Smart Parsing:** Supports `tg://proxy`, `t.me/proxy`, `tg://socks`, `t.me/socks`, `socks5://`, `http(s)://`, and bare `host:port` formats (including URL-encoded secrets and credentials).
+- **Real-Time Latency Testing:** Tap a single proxy to ping it or run **Check All** (up to 24 concurrent checks) with protocol-aware probes:
+  - **MTProto:** 64-byte Obfuscated2 handshake check
+  - **SOCKS5:** SOCKS5 greeting handshake check
+  - **HTTP:** TCP connect latency check
+- **Auto-Sorted Results:** Displays valid count, average latency, and sorts reachable proxies by lowest ping first.
+- **One-Tap Telegram Launch:** Copy any proxy link or open MTProto/SOCKS5 proxies directly in Telegram.
+
+## Build from Source
+
+Requires JDK 17+ and Android SDK (`compileSdk 36`, `minSdk 24`).
+
+```bash
+# Debug APK
+./gradlew assembleDebug
+
+# Signed Release APK (uses my-upload-key.jks by default)
+KEYSTORE_PATH=my-upload-key.jks STORE_PASSWORD=... KEY_PASSWORD=... ./gradlew assembleRelease
+```
+
+Releases are built and signed automatically via GitHub Actions on `v*` tags (or manual workflow dispatch).
