@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="https://github.com/aydinAGF/Proxy-Scanner/blob/main/Screenshot.jpg?raw=true" alt="App UI" width="405" />
+</div>
+
 # Proxy Scanner
 
 A lightweight Android app (Kotlin + Jetpack Compose) to discover, test latency, and launch **MTProto**, **SOCKS5**, and **HTTP** proxies for Telegram.
