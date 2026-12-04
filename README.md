@@ -26,8 +26,8 @@ Requires JDK 17+ and Android SDK (`compileSdk 36`, `minSdk 24`).
 # Debug APK
 ./gradlew assembleDebug
 
-# Signed Release APK (uses my-upload-key.jks by default)
+# Signed Release APK (never commit your .jks keystore)
 KEYSTORE_PATH=my-upload-key.jks STORE_PASSWORD=... KEY_PASSWORD=... ./gradlew assembleRelease
 ```
 
-Releases are built and signed automatically via GitHub Actions on `v*` tags (or manual workflow dispatch).
+Releases are built and signed automatically via GitHub Actions on `v*` tags (or manual workflow dispatch) using repository secrets `KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD`.
