@@ -21,3 +21,6 @@ debug.keystore
 keystore.properties
 *.apk
 *.aab
+web/data/
+__pycache__/
+*.pyc

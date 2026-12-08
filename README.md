@@ -6,9 +6,12 @@
 
 A lightweight Android app (Kotlin + Jetpack Compose) to discover, test latency, and launch **MTProto**, **SOCKS5**, and **HTTP** proxies for Telegram.
 
-## Download
+## Download & iPhone Web App (PWA)
 
-Get the latest signed APK from [GitHub Releases](https://github.com/aydinAGF/Proxy-Scanner/releases).
+- **Android:** Get the latest signed APK from [GitHub Releases](https://github.com/aydinAGF/Proxy-Scanner/releases).
+- **iPhone / Any Browser (PWA):** Open **[https://aydinagf.github.io/Proxy-Scanner/](https://aydinagf.github.io/Proxy-Scanner/)** in Safari and tap **Share → Add to Home Screen** (no App Store required).
+  - Pre-loaded with [`SoliSpirit/mtproto/verified.txt`](https://github.com/SoliSpirit/mtproto/blob/master/verified.txt), refreshed with remote GitHub Actions checks every 30 minutes.
+  - Supports clipboard paste, local `.txt` import, custom URLs, and 1-tap `tg://` launch in Telegram.
 
 ## What It Does
 

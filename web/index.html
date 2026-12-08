@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Proxy Scanner</title>
+  <meta name="description" content="Discover, import, and launch MTProto, SOCKS5, and HTTP proxies for Telegram on iPhone and any browser." />
+  <meta name="theme-color" content="#101412" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Proxy Scanner" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div class="brand-row">
+          <img src="./icons/favicon.svg" alt="" class="brand-icon" width="24" height="24" />
+          <h1>Proxy Scanner</h1>
+        </div>
+        <button id="activeSourceChip" class="source-chip" type="button" title="Switch proxy source">
+          <span class="status-dot"></span>
+          <span id="activeSourceLabel">SoliSpirit Verified</span>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button id="refreshBtn" class="icon-btn primary-icon" type="button" aria-label="Refresh proxies" title="Refresh proxies">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+        <button id="clipboardBtn" class="icon-btn" type="button" aria-label="Scan from clipboard" title="Scan from clipboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 2h-4.18C14.4.84 13.3 0 12 0S9.6.84 9.18 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16z"/></svg>
+        </button>
+        <button id="sourcesBtn" class="icon-btn" type="button" aria-label="Manage sources" title="Manage sources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="discoveryView" class="main-content">
+      <div id="iosInstallBanner" class="install-banner hidden" role="region" aria-label="Install on iPhone">
+        <div class="install-copy">
+          <strong>Add to iPhone Home Screen</strong>
+          <span>Tap <b>Share</b> then <b>Add to Home Screen</b> for instant offline access.</span>
+        </div>
+        <button id="dismissInstallBanner" class="banner-close" type="button" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <section class="summary-grid" aria-label="Summary">
+        <article class="summary-card">
+          <span class="summary-label">Found Proxies</span>
+          <strong id="totalCount" class="summary-value">0</strong>
+          <span id="typeBreakdown" class="summary-sub mono">MTProto · SOCKS5 · HTTP</span>
+        </article>
+        <article class="summary-card summary-card-accent">
+          <span class="summary-label accent-text">Remote Status</span>
+          <div class="valid-row">
+            <strong id="validCount" class="summary-value valid-text">0</strong>
+            <span class="valid-unit">valid</span>
+          </div>
+          <span id="avgLatencyLabel" class="summary-sub mono">-- ms avg</span>
+        </article>
+      </section>
+
+      <section class="list-panel">
+        <div class="list-header">
+          <div>
+            <h2>Discovered Endpoints</h2>
+            <p id="probeMeta" class="probe-meta">Loading feed...</p>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Filter proxies">
+            <button class="pill active" data-filter="ALL" type="button">All</button>
+            <button class="pill" data-filter="VALID" type="button">Valid</button>
+            <button class="pill" data-filter="MTPROTO" type="button">MTProto</button>
+            <button class="pill" data-filter="SOCKS5" type="button">SOCKS5</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Filter by server IP, host, or port..." autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div id="loadingBox" class="state-box hidden">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Fetching verified proxy feed...</p>
+        </div>
+
+        <div id="emptyBox" class="state-box hidden">
+          <p id="emptyTitle" class="state-title">No proxies found</p>
+          <p id="emptyHint" class="state-hint">Try refreshing the active source, pasting a proxy list, or switching sources.</p>
+          <button id="retryBtn" class="primary-pill-btn" type="button">Retry</button>
+        </div>
+
+        <ul id="proxyList" class="proxy-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sources Sheet / Modal -->
+  <div id="sourcesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sourcesModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="sourcesModalTitle">Proxy Sources</h2>
+        <button id="closeSourcesBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-actions-row">
+        <label class="tonal-btn file-btn">
+          Import TXT File
+          <input id="txtFileInput" type="file" accept=".txt,text/plain" hidden />
+        </label>
+        <button id="modalPasteBtn" class="tonal-btn" type="button">Paste Proxy List</button>
+      </div>
+
+      <form id="addSourceForm" class="add-source-form">
+        <input id="sourceNameInput" type="text" placeholder="Source name (e.g. Custom Feed)" required />
+        <input id="sourceUrlInput" type="url" placeholder="https://raw.githubusercontent.com/.../proxies.txt" required />
+        <button class="primary-pill-btn full-width" type="submit">Save &amp; Use Source</button>
+      </form>
+
+      <ul id="sourcesList" class="sources-list"></ul>
+    </div>
+  </div>
+
+  <!-- Clipboard Paste Fallback Modal -->
+  <div id="pasteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="pasteModalTitle">Paste Proxy List</h2>
+        <button id="closePasteBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-hint">Paste <code>t.me/proxy</code>, <code>tg://proxy</code>, <code>socks5://</code>, <code>http://</code>, or <code>host:port</code> lines below.</p>
+      <textarea id="pasteTextarea" rows="7" placeholder="https://t.me/proxy?server=...&amp;port=443&amp;secret=..."></textarea>
+      <div class="modal-actions-row">
+        <button id="cancelPasteBtn" class="tonal-btn" type="button">Cancel</button>
+        <button id="applyPasteBtn" class="primary-pill-btn" type="button">Scan Proxies</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
