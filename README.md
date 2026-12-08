@@ -4,13 +4,13 @@
 
 # Proxy Scanner
 
-A lightweight Android app (Kotlin + Jetpack Compose) to discover, test latency, and launch **MTProto**, **SOCKS5**, and **HTTP** proxies for Telegram.
+A lightweight app to discover, test latency, and launch **MTProto**, **SOCKS5**, and **HTTP** proxies for Telegram.
 
 ## Download & iPhone Web App (PWA)
 
-- **Android:** Get the latest signed APK from [GitHub Releases](https://github.com/aydinAGF/Proxy-Scanner/releases).
-- **iPhone / Any Browser (PWA):** Open **[https://aydinagf.github.io/Proxy-Scanner/](https://aydinagf.github.io/Proxy-Scanner/)** in Safari and tap **Share → Add to Home Screen** (no App Store required).
-  - Pre-loaded with [`SoliSpirit/mtproto/verified.txt`](https://github.com/SoliSpirit/mtproto/blob/master/verified.txt), refreshed with remote GitHub Actions checks every 30 minutes.
+- **Android:** Get the latest APK from [GitHub Releases](https://github.com/aydinAGF/Proxy-Scanner/releases).
+- **iPhone / Any Browser (PWA):** Open **[https://aydinagf.github.io/Proxy-Scanner/](https://aydinagf.github.io/Proxy-Scanner/)** in Browser and tap **Share → Add to Home Screen**.
+  - Pre-loaded and refreshed with remote GitHub Actions checks every 30 minutes.
   - Supports clipboard paste, local `.txt` import, custom URLs, and 1-tap `tg://` launch in Telegram.
 
 ## What It Does
@@ -33,8 +33,8 @@ Requires JDK 17+ and Android SDK (`compileSdk 36`, `minSdk 24`).
 # Debug APK
 ./gradlew assembleDebug
 
-# Signed Release APK (never commit your .jks keystore)
-KEYSTORE_PATH=my-upload-key.jks STORE_PASSWORD=... KEY_PASSWORD=... ./gradlew assembleRelease
+# Signed Release APK
+KEYSTORE_PATH=my-key.jks STORE_PASSWORD=... KEY_PASSWORD=... ./gradlew assembleRelease
 ```
 
 Releases are built and signed automatically via GitHub Actions on `v*` tags (or manual workflow dispatch) using repository secrets `KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD`.
