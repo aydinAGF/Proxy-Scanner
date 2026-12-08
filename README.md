@@ -6,7 +6,7 @@
 
 A lightweight app to discover, test latency, and launch **MTProto**, **SOCKS5**, and **HTTP** proxies for Telegram.
 
-## Download & iPhone Web App (PWA)
+## Download
 
 - **Android:** Get the latest APK from [GitHub Releases](https://github.com/aydinAGF/Proxy-Scanner/releases).
 - **iPhone / Any Browser (PWA):** Open **[https://aydinagf.github.io/Proxy-Scanner/](https://aydinagf.github.io/Proxy-Scanner/)** in Browser and tap **Share → Add to Home Screen**.
